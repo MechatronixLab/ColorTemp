@@ -9,10 +9,9 @@
 
 typedef enum
 {
-    MODE_NORMAL     = 0,
-    MODE_EXTENDED   = 1,
-    MODE_SWEEP      = 2,
-    MODE_LAST       = 3
+    MODE_COLOR_SWEEP    = 0,
+    MODE_TEMPERATURE    = 1,
+    MODE_LAST           = 2
 } AppMode_e;
 
 void APP_TemperatureToColor(int16_t temperature);

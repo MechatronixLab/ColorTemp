@@ -58,6 +58,11 @@ void APP_TemperatureToColor(int16_t temperature)
 
 void APP_Init(void)
 {
+    printf("\r\n");
+    printf(" [[  Mechatronix Lab  ]] \r\n");
+    printf("     ColorTemp V0.0.1 \r\n");
+    printf("\r\n");
+    
     BUTTON_Init();
     COLOR_Init();
     TEMPERATURE_Init();
@@ -70,15 +75,36 @@ void APP_Run(void)
     int16_t t_dC = 0;       // Temperature in 0.1 ¡ãC
     uint16_t alpha = 40;    // Temperature filter parameter
 
-    uint16_t delay_ms = 0;
+    uint16_t delay_ms = 5;
+
+    uint16_t print_counter = 0;
 
     uint8_t button_pressed = 0;
 
-    AppMode_e mode = MODE_NORMAL;
+    AppMode_e mode = MODE_COLOR_SWEEP;
 
     while(1)
     {
+        // Temperature filter
         t_dC = ( (alpha - 1) * t_dC + TEMPERATURE_GetT_dC() ) / alpha;
+
+        print_counter++;
+        if (print_counter > (1000/delay_ms))
+        {
+            print_counter = 0;
+            if (t_dC >= 0)
+            {
+                printf("Temperature: %3d.%1d " CHAR_DEGREE "C \r\n", 
+                                     t_dC/10, 
+                                     t_dC%10);
+            }
+            else
+            {
+                printf("Temperature: %3d.%1d " CHAR_DEGREE "C \r\n", 
+                                     t_dC/10, 
+                                    -t_dC%10);
+            }
+        }
 
         if (BUTTON_Get())
         {
@@ -87,7 +113,7 @@ void APP_Run(void)
                 mode++;
                 if (mode >= MODE_LAST)
                 {
-                    mode = MODE_NORMAL;
+                    mode = MODE_COLOR_SWEEP;
                 }
                 printf("Mode selected: %d \r\n", mode);
             }
@@ -100,39 +126,20 @@ void APP_Run(void)
 
         switch (mode)
         {
-            case MODE_NORMAL:
-                delay_ms = 100;
-                APP_TemperatureToColor(t_dC);
-                break;
+            case MODE_COLOR_SWEEP:
 
-            case MODE_EXTENDED:
-                delay_ms = 100;
-                APP_TemperatureToColor(t_dC);
-                break;
-
-            case MODE_SWEEP:
-                delay_ms = 1;
                 COLOR_Sweep();
                 break;
-            
+                
+            case MODE_TEMPERATURE:
+                APP_TemperatureToColor(t_dC);
+                break;
+
             default:
-                mode = MODE_NORMAL;
+                mode = MODE_COLOR_SWEEP;
                 break;
         }
         
         Delay_Ms(delay_ms);
-
-        // if (t_dC >= 0)
-        // {
-        //     printf("Temperature: %3d.%1d " CHAR_DEGREE "C \r\n", 
-        //                     t_dC/10, 
-        //                     t_dC%10);
-        // }
-        // else
-        // {
-        //     printf("Temperature: %3d.%1d " CHAR_DEGREE "C \r\n", 
-        //                     t_dC/10, 
-        //                    -t_dC%10);
-        // }
     }
 }

@@ -1,9 +1,9 @@
-![ColorTemp Top](<./DOCUMENTS/ColorTemp PCB 3D Render.png>)
+![ColorTemp Board](<./DOCUMENTS/ColorTemp Board.png>)
 
 # ColorTemp
   
 This is a simple project idea I had way back when I began studying Embedded Systems (circa 2009). The idea was to display ambient temperature by using an RGB LED. 
-This project allows for studying MCS peripherals such as ADC and PWM, as well as timers and general programing logic.
+This project allows for studying MCS peripherals such as ADC and PWM, as well as timers and general programming logic.
 
 ## License and certification
 This is an open source hardware project licensed under CERN-OHL-P. More details on [LICENSE.md](./LICENSE.md).  
@@ -37,7 +37,7 @@ Additionally, the board features some components commonly used in Embedded Syste
 A simple software application was developed to read the temperature sensor and display the corresponding color, starting from blue for cold, moving to green and then red (and smoothly in between).
 The temperature is also reported via the UART TX.
 
-In addition to the color-coded temperature output, there is a mode where the MCU sweeps all the colors continousily.
+In addition to the color-coded temperature output, there is a mode where the MCU sweeps all the colors continuously.
 
 Code was developed on [**MounRiver Studio II**](https://www.mounriver.com/).
 
@@ -49,7 +49,7 @@ Device programming was made using the [**WCH-LinkE**](https://aliexpress.com/ite
 
 # Breadboard Prototype
 
-Before commiting to this design, a breadboard prototype was assembled for validation.
+Before committing to this design, a breadboard prototype was assembled for validation.
 
 [Breadboard Prototype](https://www.instagram.com/mechatronixlab/reel/DVUoa0ADbR5/).
 

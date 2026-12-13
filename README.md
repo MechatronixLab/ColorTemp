@@ -3,7 +3,7 @@
 # ColorTemp
   
 This is a simple project idea I had way back when I began studying Embedded Systems (circa 2009). The idea was to display ambient temperature by using an RGB LED. 
-This project allows for studying MCS peripherals such as ADC and PWM, as well as timers and general programming logic.
+This project allows for studying MCU peripherals such as ADC and PWM, as well as timers and general programming logic.
 
 ## License and certification
 This is an open source hardware project licensed under CERN-OHL-P. More details on [LICENSE.md](./LICENSE.md).  

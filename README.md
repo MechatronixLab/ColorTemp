@@ -1,4 +1,4 @@
-![ColorTemp Board](<./DOCUMENTS/ColorTemp Board.png>)
+![ColorTemp Board](<./DOCUMENTS/IMG/ColorTemp Board.png>)
 
 # ColorTemp
   
@@ -7,6 +7,8 @@ This project allows for studying MCS peripherals such as ADC and PWM, as well as
 
 ## License and certification
 This is an open source hardware project licensed under CERN-OHL-P. More details on [LICENSE.md](./LICENSE.md).  
+![OSHW BR000025](./DOCUMENTS/IMG/certification-mark-BR000025-wide.png)
+[OSHW] BR000025 | Certified open source hardware | [oshwa.org/cert](https://certification.oshwa.org/br000025.html).
 
 ## Board specifications
 
@@ -17,20 +19,20 @@ Additionally, the board features some components commonly used in Embedded Syste
 - USB Type-C connector (power only)
 - User and Reset buttons
 - Expansion connector (2x5 2.54mm) featuring:
-  - power (+5V/GND)
-  - programing port (DIO)
-  - communication ports (UART RX/TX and I²C)
+  - Power (+5V/GND)
+  - Programing port (DIO)
+  - Communication ports (UART RX/TX and I²C)
   - 3 GPIO
 
 ## 3D renders of the board
-![ColorTemp Top](<./DOCUMENTS/ColorTemp PCB 3D Render.png>)
+![ColorTemp Top](<./DOCUMENTS/IMG/ColorTemp PCB 3D Render.png>)
 
-![ColorTemp Bottom](<./DOCUMENTS/ColorTemp PCB 3D Render Bottom.png>)
+![ColorTemp Bottom](<./DOCUMENTS/IMG/ColorTemp PCB 3D Render Bottom.png>)
 
 ## PCB Layout
-![ColorTemp Top](<./DOCUMENTS/ColorTemp PCB Top.png>)
+![ColorTemp Top](<./DOCUMENTS/IMG/ColorTemp PCB Top.png>)
 
-![ColorTemp Bottom](<./DOCUMENTS/ColorTemp PCB Bottom.png>)
+![ColorTemp Bottom](<./DOCUMENTS/IMG/ColorTemp PCB Bottom.png>)
   
 ## Firmware
 
